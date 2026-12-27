@@ -6,6 +6,42 @@ async function getAllMessages() {
     
 }
 
+// Insertion queries
+async function insertUser(firstName, lastName, username, email, password) {
+    await pool.query(`
+        INSERT INTO users (first_name, last_name, username, email, password)
+        VALUES (
+            $1,
+            $2,
+            $3,
+            $4,
+            $5
+        )
+    `, [firstName, lastName, username, email, password]);
+}
+
+// Validation queries
+async function getUsername(username) {
+    const { rows } = await pool.query(`
+        SELECT username
+        FROM users 
+        WHERE LOWER(username) = LOWER($1)
+        `,[username]);
+    return rows[0];
+}
+
+async function getEmail(email) {
+    const { rows } = await pool.query(`
+        SELECT email 
+        FROM users 
+        WHERE LOWER(email) = LOWER($1)
+        `,[email]);
+    return rows[0];
+}
+
 module.exports = {
     getAllMessages,
+    insertUser,
+    getUsername,
+    getEmail,
 }

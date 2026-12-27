@@ -1,0 +1,19 @@
+<!-- signUp.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('head') %>
+    <script src="/signUpValidation.js" defer></script>
+</head>
+<body>
+    <%- include('navbar', { links: links }) %>
+    <main>
+        <div class="main-contents-container">
+            <h1><%= title %></h1>
+            <%- include('signUpForm' ) %>
+            <%- include('formError', { errors: errors }) %>
+        </div>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

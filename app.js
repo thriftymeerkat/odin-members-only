@@ -7,6 +7,8 @@ const links = require("./links/links");
 
 // Routers
 const indexRouter = require("./routes/indexRouter");
+const signUpRouter = require("./routes/signupRouter");
+const { sign } = require("node:crypto");
 
 // Defining public assets directory and serving static files
 const assetsPath = path.join(__dirname, "public");
@@ -27,6 +29,7 @@ app.use((req, res, next) => {
 
 // Connecting routers to paths
 app.use("/", indexRouter);
+app.use("/sign-up", signUpRouter);
 
 // Handling requests for pages that don't exist
 app.use((req, res, next) => {
