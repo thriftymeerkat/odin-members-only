@@ -63,7 +63,7 @@ function logoutPost(req, res, next) {
 };
 
 function joinGet(req, res) { 
-    if (!req.user) {
+    if (!req.user || req.user.membership_status) {
         return res.redirect("/");
     }
     res.cookie("Passcode", process.env.PASSCODE);
