@@ -11,6 +11,9 @@ const links = {
     unjoinedUser: [
         { href: "/join", text: "Join" },
     ],
+    joinedUser: [
+        { href: "/new", text: "New Message" },
+    ]
 };
 
 module.exports = links;

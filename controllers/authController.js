@@ -6,6 +6,7 @@ require("dotenv").config();
 const { body, validationResult } = require("express-validator");
 const passport = require('../config/passport');
 const db = require("../db/queries");
+const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
 // Validations
 const validatelogin = [ 
@@ -62,9 +63,9 @@ function logoutPost(req, res, next) {
     });
 };
 
-function joinGet(req, res) { 
+function joinGet(req, res, next) { 
     if (!req.user || req.user.membership_status) {
-        return res.redirect("/");
+        return next(new CustomNotFoundError("Page not found!"));
     }
     res.cookie("Passcode", process.env.PASSCODE);
     res.render("join", {

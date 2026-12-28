@@ -48,7 +48,7 @@ app.use("/join", joinRouter);
 
 // Handling requests for pages that don't exist
 app.use((req, res, next) => {
-    next(new CustomNotFoundError("Path not found!"));
+    next(new CustomNotFoundError("Page not found!"));
 });
 
 // Error-handling middleware goes last
