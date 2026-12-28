@@ -1,4 +1,4 @@
-// routes/indexRouter.js
+// routes/joinRouter.js
 const { Router } = require("express");
 const joinRouter = Router();
 const authController = require("../controllers/authController");

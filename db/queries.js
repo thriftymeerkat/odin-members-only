@@ -11,7 +11,7 @@ async function getAllMessages() {
         ORDER BY created_at DESC, messages.id DESC
         `);
     return rows;
-}
+};
 
 // Insertion queries
 async function insertUser(firstName, lastName, username, email, password) {
@@ -25,7 +25,17 @@ async function insertUser(firstName, lastName, username, email, password) {
             $5
         )
     `, [firstName, lastName, username, email, password]);
-}
+};
+
+async function insertMessage(id, message) {
+    await pool.query(`
+        INSERT INTO messages (user_id, message)
+        VALUES (
+            $1,
+            $2
+        )
+    `, [id, message])
+};
 
 // Validation queries
 async function getUsername(username) {
@@ -35,7 +45,7 @@ async function getUsername(username) {
         WHERE LOWER(username) = LOWER($1)
         `, [username]);
     return rows[0];
-}
+};
 
 async function getEmail(email) {
     const { rows } = await pool.query(`
@@ -44,7 +54,7 @@ async function getEmail(email) {
         WHERE LOWER(email) = LOWER($1)
         `, [email]);
     return rows[0];
-}
+};
 
 // Authentication queries
 async function getUserForLogin(username) {
@@ -54,7 +64,7 @@ async function getUserForLogin(username) {
         WHERE LOWER(username) = LOWER($1)
         `, [username]);
     return rows[0];
-}
+};
 
 async function getUserForDeserialize(id) {
     const { rows } = await pool.query(`
@@ -63,7 +73,7 @@ async function getUserForDeserialize(id) {
         WHERE id = $1
         `, [id]);
     return rows[0];
-}
+};
 
 async function joinUser(id) {
     await pool.query(`
@@ -71,11 +81,12 @@ async function joinUser(id) {
         SET membership_status = TRUE
         WHERE id = $1
     `, [id])
-}
+};
 
 module.exports = {
     getAllMessages,
     insertUser,
+    insertMessage,
     getUsername,
     getEmail,
     getUserForLogin,

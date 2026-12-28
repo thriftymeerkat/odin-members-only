@@ -1,6 +1,6 @@
 // customValidations.js
 
-const db = require("../db/queries");
+const db = require("../../db/queries");
 
 async function isUsernameTaken(username) {
     const result = await db.getUsername(username);

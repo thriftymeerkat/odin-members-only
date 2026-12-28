@@ -1,12 +1,12 @@
 // controllers/signupController.js
 
 // Imports
-const { isUsernameTaken, isEmailTaken } = require("./customValidations");
+const { isUsernameTaken, isEmailTaken } = require("./validations/customValidations");
 const { body, validationResult, matchedData} = require("express-validator");
 const db = require("../db/queries");
 const bcrypt = require("bcryptjs");
 
-const NAME_CHAR_LIMIT = "can't be more than 64 characters."
+const NAME_CHAR_LIMIT = "cannot be more than 64 characters."
 
 // Validations
 const validateSignUp = [
