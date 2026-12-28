@@ -103,7 +103,7 @@ function adminGet(req, res, next) {
         return next(new CustomNotFoundError("Page not found!"));
     }
     res.render("admin", {
-        title: "Become ADmin",
+        title: "Become Admin",
         errors: [],
     })
 }

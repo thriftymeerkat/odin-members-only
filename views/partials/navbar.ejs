@@ -3,9 +3,9 @@
     <nav>
         <div class="nav-home-link"><a href="/">Members Only</a></div>
         <ul class="nav-links-ul">
-                <% links.home.forEach((link) => { %>
-                    <%- include('navbarLi.ejs', { link }) %>
-                <% }); %>
+            <% links.home.forEach((link) => { %>
+                <%- include('navbarLi.ejs', { link }) %>
+            <% }); %>
             <% if (!currentUser) {%>
                 <% links.guest.forEach((link) => { %>
                     <%- include('navbarLi.ejs', { link }) %>
