@@ -1,0 +1,10 @@
+<!-- partials/deleteMessageDialog.ejs -->
+<dialog data-delete-message-dialog="<%= id %>">
+    <p>Delete Message</p>
+    <p>Are you sure?</p>
+    <form method="POST" action="/message/delete">
+        <input type="hidden" name="id" value="<%= id %>" required>
+        <span data-cancel-delete="<%= id %>">Cancel</span>
+        <button type="submit">Delete</button>
+    </form>
+</dialog>

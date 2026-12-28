@@ -12,7 +12,7 @@ const links = {
         { href: "/join", text: "Join" },
     ],
     joinedUser: [
-        { href: "/new", text: "New Message" },
+        { href: "/message/new", text: "New Message" },
     ]
 };
 

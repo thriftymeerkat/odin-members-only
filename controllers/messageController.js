@@ -12,6 +12,11 @@ const validateMessage = [
         .isLength({ max: 280 }).withMessage(`Message cannot be more than 280 characters.`)
 ]
 
+const validateDeleteId = [
+    body("id").trim()
+        .isInt({ min: 1 }).withMessage("Must be an integer of at least 1.")
+]
+
 // Controllers
 async function newMessageGet (req, res, next) {
     if (!req.user || !req.user.membership_status) {
@@ -41,7 +46,25 @@ const newMessagePost = [
         res.redirect(`/`);
     }
 ]
+
+const deleteMessagePost = [
+    validateDeleteId,
+
+    async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty() || !req.user.admin) {
+            return res.redirect(`/`);
+        }
+
+        const { id } = matchedData(req);
+        await db.deleteMessage(id);
+
+        res.redirect(`/`);
+    }
+]
+
 module.exports = {
     newMessageGet,
     newMessagePost,
+    deleteMessagePost,
 }

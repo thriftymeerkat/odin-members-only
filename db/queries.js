@@ -5,7 +5,7 @@ const pool = require("./pool");
 
 async function getAllMessages() {
     const { rows } = await pool.query(`
-        SELECT first_name, last_name, username, message, created_at
+        SELECT messages.id, first_name, last_name, username, message, created_at
         FROM messages
         JOIN users ON messages.user_id = users.id
         ORDER BY created_at DESC, messages.id DESC
@@ -36,6 +36,14 @@ async function insertMessage(id, message) {
         )
     `, [id, message])
 };
+
+// Deletion queries
+async function deleteMessage(id) {
+    await pool.query(`
+        DELETE FROM messages
+        WHERE id = $1
+    `, [id])
+}
 
 // Validation queries
 async function getUsername(username) {
@@ -87,6 +95,7 @@ module.exports = {
     getAllMessages,
     insertUser,
     insertMessage,
+    deleteMessage,
     getUsername,
     getEmail,
     getUserForLogin,
