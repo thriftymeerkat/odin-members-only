@@ -11,19 +11,18 @@
                     <%- include('navbarLi.ejs', { link }) %>
                 <% }); %>
             <% } else if (!currentUser.membership_status) { %>
-                <% links.unjoinedUser.forEach((link) => { %>
+                <% links.nonMemberUser.forEach((link) => { %>
                     <%- include('navbarLi.ejs', { link }) %>
                 <% }); %> 
             <% } else if (!currentUser.admin) { %>
                 <% links.nonAdminUser.forEach((link) => { %>
                     <%- include('navbarLi.ejs', { link }) %>
-                <% }); %> 
-            <% } else { %>
-                <% links.joinedUser.forEach((link) => { %>
-                    <%- include('navbarLi.ejs', { link }) %>
-                <% }); %>                 
+                <% }); %>               
             <% } %>
             <% if (currentUser) {%>
+                <% links.user.forEach((link) => { %>
+                    <%- include('navbarLi.ejs', { link }) %>
+                <% }); %>   
                 <li>
                     <form method="POST" action="/logout">
                         <button type="submit">Logout</button>

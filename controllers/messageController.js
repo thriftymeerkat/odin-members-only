@@ -19,7 +19,7 @@ const validateDeleteId = [
 
 // Controllers
 async function newMessageGet (req, res, next) {
-    if (!req.user || !req.user.membership_status) {
+    if (!req.user) {
         return next(new CustomNotFoundError("Page not found!"));
     }
     res.render("new", {

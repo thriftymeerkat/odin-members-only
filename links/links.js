@@ -8,13 +8,13 @@ const links = {
         { href: "/sign-up", text: "Sign Up" },
         { href: "/login", text: "Login" },
     ],
-    unjoinedUser: [
+    nonMemberUser: [
         { href: "/join", text: "Join" },
     ],
     nonAdminUser: [
         { href: "/admin", text: "Become Admin"},
     ],
-    joinedUser: [
+    user: [
         { href: "/message/new", text: "New Message" },
     ]
 };
