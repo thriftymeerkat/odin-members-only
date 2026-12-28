@@ -42,7 +42,7 @@ const loginPost = [
     }),
 ];
 
-async function logoutGet(req, res, next) {
+async function logoutPost(req, res, next) {
     req.logout((err) => {
         if (err) {
             return next(err);
@@ -54,5 +54,5 @@ async function logoutGet(req, res, next) {
 module.exports = {
     loginGet,
     loginPost,
-    logoutGet,
+    logoutPost,
 }

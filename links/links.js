@@ -8,7 +8,6 @@ const links = {
     ],
     user: [
         { href: "/", text: "Home" },
-        { href: "/logout", text: "Logout" },
     ],
 };
 

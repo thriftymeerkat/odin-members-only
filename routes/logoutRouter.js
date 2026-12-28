@@ -3,6 +3,6 @@ const { Router } = require("express");
 const logoutRouter = Router();
 const authController = require("../controllers/authController");
 
-logoutRouter.get("/", authController.logoutGet);
+logoutRouter.post("/", authController.logoutPost);
 
 module.exports = logoutRouter;
