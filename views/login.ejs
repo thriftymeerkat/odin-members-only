@@ -2,18 +2,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('head') %>
+    <%- include('partials/head.ejs') %>
     <script src="/usernameValidation.js" defer></script>
 </head>
 <body>
-    <%- include('navbar', { links: links }) %>
+    <%- include('partials/navbar.ejs') %>
     <main>
         <div class="main-contents-container">
             <h1><%= title %></h1>
-            <%- include('loginForm' ) %>
-            <%- include('formError', { errors: errors }) %>
+            <%- include('partials/loginForm.ejs' ) %>
+            <%- include('partials/formError.ejs', { errors: errors }) %>
         </div>
     </main>
-    <%- include('footer') %>
+    <%- include('partials/footer.ejs') %>
 </body>
 </html>

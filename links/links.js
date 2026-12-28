@@ -1,13 +1,15 @@
 // /links/links.js
 
 const links = {
-    guest: [
+    home: [
         { href: "/", text: "Home" },
+    ],
+    guest: [
         { href: "/sign-up", text: "Sign Up" },
         { href: "/login", text: "Login" },
     ],
-    user: [
-        { href: "/", text: "Home" },
+    unjoinedUser: [
+        { href: "/join", text: "Join" },
     ],
 };
 

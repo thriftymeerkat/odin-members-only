@@ -1,9 +1,13 @@
 // controllers/authController.js
 
 // Imports
+require("dotenv").config();
+
 const { body, validationResult } = require("express-validator");
 const passport = require('../config/passport');
+const db = require("../db/queries");
 
+// Validations
 const validatelogin = [ 
     body("username").trim()
         .notEmpty().withMessage("Username is required."),
@@ -11,7 +15,14 @@ const validatelogin = [
         .notEmpty().withMessage("Password is required.")
 ]
 
-async function loginGet(req, res) {
+const validateJoin = [
+    body("passcode")
+        .notEmpty().withMessage("Passcode is required.").bail()
+        .equals(`${process.env.PASSCODE}`).withMessage("Passcode is incorrect.")
+]
+
+// Controllers
+function loginGet(req, res) {
     const messages = req.session.messages || [];
     delete req.session.messages;
 
@@ -42,7 +53,7 @@ const loginPost = [
     }),
 ];
 
-async function logoutPost(req, res, next) {
+function logoutPost(req, res, next) {
     req.logout((err) => {
         if (err) {
             return next(err);
@@ -51,8 +62,39 @@ async function logoutPost(req, res, next) {
     });
 };
 
+function joinGet(req, res) { 
+    if (!req.user) {
+        return res.redirect("/");
+    }
+    res.cookie("Passcode", process.env.PASSCODE);
+    res.render("join", {
+        title: "Join",
+        errors: [],
+    })
+}
+
+const joinPost = [
+    validateJoin,
+
+    async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).render("join", {
+                title: "Join",
+                errors: errors.array(),
+            });
+        }
+
+        await db.joinUser(req.user.id);
+
+        res.redirect(`/`);
+    }
+]
+
 module.exports = {
     loginGet,
     loginPost,
     logoutPost,
+    joinGet,
+    joinPost,
 }

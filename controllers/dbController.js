@@ -21,7 +21,6 @@ async function getAllMessages(req, res) {
     messages.forEach(message => {
         message.created_at = convertDate(message.created_at);
     })
-    console.log(messages);
     res.render("index", {
         title: "Messages",
         messages: messages,

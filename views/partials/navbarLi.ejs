@@ -1,0 +1,6 @@
+<!-- partials/navbarLi.ejs -->
+<li>
+    <a class="nav-link" href="<%= link.href %>"<% if (currentPath === link.href) { %> aria-current="page"<% } %>>
+        <span><%= link.text %></span>
+    </a>
+</li>

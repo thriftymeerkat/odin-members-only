@@ -23,6 +23,7 @@
   "homepage": "https://github.com/thriftymeerkat/odin-members-only#readme",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cookie-session": "^2.1.1",
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
@@ -31,5 +32,8 @@
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/cookie-session": "^2.0.49"
   }
 }

@@ -31,10 +31,9 @@ const validateSignUp = [
 ]
 
 // Controllers
-async function signUpGet(req, res) {
+function signUpGet(req, res) {
     res.render("signUp", {
         title: "Sign Up",
-        user: req.user,
         errors: [],
     });
 };
@@ -47,7 +46,6 @@ const signUpPost = [
         if (!errors.isEmpty()) {
             return res.status(400).render("signUp", {
                 title: "Sign Up",
-                user: req.user,
                 errors: errors.array(),
             });
         }

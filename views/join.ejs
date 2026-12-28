@@ -1,0 +1,19 @@
+<!-- index.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head.ejs') %>
+</head>
+<body>
+    <%- include('partials/navbar.ejs') %>
+    <main>
+        <% if (currentUser.membership_status || currentUser.admin) {%>
+            <p>You have already joined...</p>
+        <% } else { %>
+            <%- include('partials/joinForm.ejs') %>
+            <%- include('partials/formError.ejs', { errors: errors }) %>
+        <% } %>
+    </main>
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

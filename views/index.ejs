@@ -2,18 +2,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('head') %>
+    <%- include('partials/head.ejs') %>
 </head>
 <body>
-    <%- include('navbar', { links }) %>
+    <%- include('partials/navbar.ejs') %>
     <main>
         <% if (currentUser) {%>
             <h1>Welcome back, <%= currentUser.username %></h1>
         <% } else { %>
             <H1>Hello guest</H1>
         <% } %>
-        <%- include('messages', { messages }) %>
+        <%- include('partials/messages.ejs', { messages }) %>
     </main>
-    <%- include('footer') %>
+    <%- include('partials/footer.ejs') %>
 </body>
 </html>

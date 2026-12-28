@@ -2,14 +2,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <%- include('head') %>
+    <%- include('partials/head.ejs') %>
 </head>
 <body>
-    <%- include('navbar', { links: links }) %>
+    <%- include('partials/navbar.ejs') %>
     <main>
         <h1><%= title %></h1>
         <p><%= message %></p>
     </main>
-    <%- include('footer') %>
+    <%- include('partials/footer.ejs') %>
 </body>
 </html>

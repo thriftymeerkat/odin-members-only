@@ -16,6 +16,7 @@ const indexRouter = require("./routes/indexRouter");
 const signUpRouter = require("./routes/signupRouter");
 const loginRouter = require("./routes/loginRouter");
 const logoutRouter = require("./routes/logoutRouter");
+const joinRouter = require("./routes/joinRouter");
 
 // Defining public assets directory and serving static files
 const assetsPath = path.join(__dirname, "public");
@@ -43,13 +44,14 @@ app.use("/", indexRouter);
 app.use("/sign-up", signUpRouter);
 app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
+app.use("/join", joinRouter);
 
 // Handling requests for pages that don't exist
 app.use((req, res, next) => {
     next(new CustomNotFoundError("Path not found!"));
 });
 
-// Error-handling middle goes last
+// Error-handling middleware goes last
 app.use((err, req, res, next) => {
     console.error(err);
     res.status(err.statusCode || 500).render("404", {

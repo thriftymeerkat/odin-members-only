@@ -1,0 +1,27 @@
+<!-- partials/navbar.ejs -->
+<header>
+    <nav>
+        <div class="nav-home-link"><a href="/">Members Only</a></div>
+        <ul class="nav-links-ul">
+                <% links.home.forEach((link) => { %>
+                    <%- include('navbarLi.ejs', { link }) %>
+                <% }); %>
+            <% if (!currentUser) {%>
+                <% links.guest.forEach((link) => { %>
+                    <%- include('navbarLi.ejs', { link }) %>
+                <% }); %>
+            <% } else if (!currentUser.membership_status) { %>
+                <% links.unjoinedUser.forEach((link) => { %>
+                    <%- include('navbarLi.ejs', { link }) %>
+                <% }); %> 
+            <% } %>
+            <% if (currentUser) {%>
+                <li>
+                    <form method="POST" action="/logout">
+                        <button type="submit">Logout</button>
+                    </form>
+                </li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
