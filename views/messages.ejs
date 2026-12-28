@@ -1,0 +1,25 @@
+<!-- messages.ejs -->
+ <h2>Messages</h2>
+ <ul>
+    <% messages.forEach((message) => { %>
+        <li>
+             <% if (currentUser && (currentUser.membership_status || currentUser.admin) ) {%>
+            <div>
+                <p><%= message.username %></p>
+                <p><%= message.first_name %> <%= message.last_name %></p>
+            </div>
+            <div>
+            <% } else { %>
+            <div>
+                <p>Anonymous</p>
+            </div>
+            <div>
+            <% } %>
+                <p><%= message.created_at %></p>
+            </div>
+            <div>
+                <p><%= message.message %></p>
+            </div>
+        </li>
+    <% }); %>
+ </ul>

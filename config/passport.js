@@ -6,11 +6,10 @@ const LocalStrategy = require('passport-local');
 const db = require("../db/queries");
 const bcrypt = require("bcryptjs");
 
-const LOGIN_ERROR_MESSAGE = "Incorrect username or password.";
-
 passport.use(
     new LocalStrategy(async (username, password, done) => {
         try { 
+            const LOGIN_ERROR_MESSAGE = "Incorrect username or password.";
             const user = await db.getUserForLogin(username);
 
             if (!user) {

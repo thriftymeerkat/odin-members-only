@@ -4,7 +4,13 @@
 const pool = require("./pool");
 
 async function getAllMessages() {
-    
+    const { rows } = await pool.query(`
+        SELECT first_name, last_name, username, message, created_at
+        FROM messages
+        JOIN users ON messages.user_id = users.id
+        ORDER BY created_at DESC, messages.id DESC
+        `);
+    return rows;
 }
 
 // Insertion queries
@@ -52,7 +58,7 @@ async function getUserForLogin(username) {
 
 async function getUserForDeserialize(id) {
     const { rows } = await pool.query(`
-        SELECT id, username
+        SELECT id, username, membership_status, admin
         FROM users
         WHERE id = $1
         `, [id]);

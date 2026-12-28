@@ -12,6 +12,7 @@
         <% } else { %>
             <H1>Hello guest</H1>
         <% } %>
+        <%- include('messages', { messages }) %>
     </main>
     <%- include('footer') %>
 </body>
