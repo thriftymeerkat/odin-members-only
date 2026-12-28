@@ -3,13 +3,13 @@
     <nav>
         <div class="nav-home-link"><a href="/">Members Only</a></div>
         <ul class="nav-links-ul">
-            <% for (let i = 0; i < links.length; i++) { %>
-            <li>
-                <a class="nav-link" href="<%= links[i].href %>"<% if (currentPath === links[i].href) { %> aria-current="page"<% } %>>
-                    <span><%= links[i].text %></span>
-                </a>
-            </li>
-            <% } %>
+            <% (currentUser ? links.user : links.guest).forEach((link) => { %>
+                <li>
+                    <a class="nav-link" href="<%= link.href %>"<% if (currentPath === link.href) { %> aria-current="page"<% } %>>
+                        <span><%= link.text %></span>
+                    </a>
+                </li>
+            <% }); %>
         </ul>
     </nav>
 </header>

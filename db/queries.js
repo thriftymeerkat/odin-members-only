@@ -1,5 +1,6 @@
 // db/queries.js
 
+// Imports
 const pool = require("./pool");
 
 async function getAllMessages() {
@@ -26,7 +27,7 @@ async function getUsername(username) {
         SELECT username
         FROM users 
         WHERE LOWER(username) = LOWER($1)
-        `,[username]);
+        `, [username]);
     return rows[0];
 }
 
@@ -35,7 +36,26 @@ async function getEmail(email) {
         SELECT email 
         FROM users 
         WHERE LOWER(email) = LOWER($1)
-        `,[email]);
+        `, [email]);
+    return rows[0];
+}
+
+// Authentication queries
+async function getUserForLogin(username) {
+    const { rows } = await pool.query(`
+        SELECT id, username, password
+        FROM users
+        WHERE LOWER(username) = LOWER($1)
+        `, [username]);
+    return rows[0];
+}
+
+async function getUserForDeserialize(id) {
+    const { rows } = await pool.query(`
+        SELECT id, username
+        FROM users
+        WHERE id = $1
+        `, [id]);
     return rows[0];
 }
 
@@ -44,4 +64,6 @@ module.exports = {
     insertUser,
     getUsername,
     getEmail,
+    getUserForLogin,
+    getUserForDeserialize,
 }

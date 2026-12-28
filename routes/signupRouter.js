@@ -1,9 +1,9 @@
 // routes/signUpRouter.js
 const { Router } = require("express");
 const signUpRouter = Router();
-const dbController = require("../controllers/dbController");
+const signupController = require("../controllers/signupController");
 
-signUpRouter.get("/", dbController.signUpGet);
-signUpRouter.post("/", dbController.signUpPost)
+signUpRouter.get("/", signupController.signUpGet);
+signUpRouter.post("/", signupController.signUpPost)
 
 module.exports = signUpRouter;
