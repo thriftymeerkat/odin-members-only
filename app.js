@@ -18,6 +18,7 @@ const loginRouter = require("./routes/loginRouter");
 const logoutRouter = require("./routes/logoutRouter");
 const joinRouter = require("./routes/joinRouter");
 const messageRouter = require("./routes/messageRouter");
+const adminRouter = require("./routes/adminRouter");
 
 // Defining public assets directory and serving static files
 const assetsPath = path.join(__dirname, "public");
@@ -47,6 +48,7 @@ app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
 app.use("/join", joinRouter);
 app.use("/message", messageRouter);
+app.use("/admin", adminRouter);
 
 // Handling requests for pages that don't exist
 app.use((req, res, next) => {

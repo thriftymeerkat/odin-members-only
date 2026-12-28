@@ -1,0 +1,18 @@
+<!-- admin.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head.ejs') %>
+</head>
+<body>
+    <%- include('partials/navbar.ejs') %>
+    <main>
+        <div class="main-contents-container">
+            <h1><%= title %></h1>
+            <%- include('partials/adminForm.ejs') %>
+            <%- include('partials/formError.ejs', { errors: errors }) %>
+        </div>
+    </main>
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>

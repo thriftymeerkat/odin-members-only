@@ -91,6 +91,14 @@ async function joinUser(id) {
     `, [id])
 };
 
+async function setUserToAdmin(id) {
+    await pool.query(`
+        UPDATE users
+        SET admin = TRUE
+        WHERE id = $1
+    `, [id])
+}
+
 module.exports = {
     getAllMessages,
     insertUser,
@@ -101,4 +109,5 @@ module.exports = {
     getUserForLogin,
     getUserForDeserialize,
     joinUser,
+    setUserToAdmin,
 }

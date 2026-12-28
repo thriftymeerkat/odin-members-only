@@ -19,7 +19,13 @@ const validatelogin = [
 const validateJoin = [
     body("passcode")
         .notEmpty().withMessage("Passcode is required.").bail()
-        .equals(`${process.env.PASSCODE}`).withMessage("Passcode is incorrect.")
+        .equals(`${process.env.JOIN_PASSCODE}`).withMessage("Passcode is incorrect.")
+]
+
+const validateAdmin = [
+    body("passcode")
+        .notEmpty().withMessage("Passcode is required.").bail()
+        .equals(`${process.env.ADMIN_PASSCODE}`).withMessage("Passcode is incorrect.")
 ]
 
 // Controllers
@@ -67,7 +73,7 @@ function joinGet(req, res, next) {
     if (!req.user || req.user.membership_status) {
         return next(new CustomNotFoundError("Page not found!"));
     }
-    res.cookie("Passcode", process.env.PASSCODE);
+    res.cookie("Passcode", process.env.JOIN_PASSCODE);
     res.render("join", {
         title: "Join",
         errors: [],
@@ -92,10 +98,40 @@ const joinPost = [
     }
 ]
 
+function adminGet(req, res, next) {
+    if (!req.user || req.user.admin) {
+        return next(new CustomNotFoundError("Page not found!"));
+    }
+    res.render("admin", {
+        title: "Become ADmin",
+        errors: [],
+    })
+}
+
+const adminPost = [
+    validateAdmin,
+
+    async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).render("admin", {
+                title: "Become Admin",
+                errors: errors.array(),
+            });
+        }
+
+        await db.setUserToAdmin(req.user.id);
+
+        res.redirect(`/`);
+    }
+]
+
 module.exports = {
     loginGet,
     loginPost,
     logoutPost,
     joinGet,
     joinPost,
-}
+    adminGet,
+    adminPost,
+} 

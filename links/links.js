@@ -11,6 +11,9 @@ const links = {
     unjoinedUser: [
         { href: "/join", text: "Join" },
     ],
+    nonAdminUser: [
+        { href: "/admin", text: "Become Admin"},
+    ],
     joinedUser: [
         { href: "/message/new", text: "New Message" },
     ]
