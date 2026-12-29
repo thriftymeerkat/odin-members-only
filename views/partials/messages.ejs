@@ -1,26 +1,30 @@
-<ul>
+<ul class="messages-ul">
     <% messages.forEach((message) => { %>
         <li>
             <%- include('deleteMessageDialog.ejs', { id: message.id }) %>
             <% if (currentUser && (currentUser.membership_status || currentUser.admin) ) {%>
-            <div>
-                <p><%= message.username %></p>
-                <p><%= message.first_name %> <%= message.last_name %></p>
-            </div>
-            <div>
-                <p><%= message.created_at %></p>
+            <div class="username-date-name-container">
+                <div class="username-date-container">
+                    <p class="username-container"><%= message.username %></p>
+                    <p class="message-date-container"><%= message.created_at %></p>
+                </div>
+                <% if (message.first_name || message.last_name) {%>
+                <div class="name-container">
+                    <p><%= [message.first_name, message.last_name].filter(Boolean).join(" ") %></p>
+                </div>
+                <% } %>
             </div>
             <% } else { %>
-            <div>
+            <div class="username-container">
                 <p>Anonymous</p>
             </div>
             <% } %>
-            <div>
+            <div class="message-container">
                 <p><%= message.message %></p>
             </div>
             <% if (currentUser && currentUser.admin) { %>
-            <div>
-                <span data-delete-message="<%= message.id %>">Delete</span>
+            <div class="delete-message-container">
+                <button type="button" class="delete-msg-btn" data-delete-message="<%= message.id %>" aria-haspopup="dialog">Delete</button>
             </div>
             <% } %>
         </li>

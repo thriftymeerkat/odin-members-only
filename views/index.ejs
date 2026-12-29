@@ -9,12 +9,12 @@
     <%- include('partials/navbar.ejs') %>
     <main>
         <div class="main-contents-container">
+            <h1 class="hidden"><%= title %></h1>
             <% if (currentUser) {%>
-                <h1>Welcome back, <%= currentUser.username %></h1>
+                <p class="welcome-msg">Welcome back, <%= currentUser.username %>!</p>
             <% } else { %>
-                <H1>Hello guest</H1>
+                <p class="welcome-msg">Hello, guest.</p>
             <% } %>
-            <h1><%= title %></h1>
             <%- include('partials/messages.ejs', { messages }) %>
         </div>
     </main>
