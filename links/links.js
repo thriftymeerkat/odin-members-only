@@ -6,7 +6,7 @@ const links = {
     ],
     guest: [
         { href: "/sign-up", text: "Sign Up" },
-        { href: "/login", text: "Login" },
+        { href: "/login", text: "Log In" },
     ],
     nonMemberUser: [
         { href: "/join", text: "Join" },

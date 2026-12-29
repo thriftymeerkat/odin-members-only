@@ -1,3 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --white: hsl(0, 0%, 100%);
+    --blackHaze: hsl(0, 0%, 96.5%);
+    --wildSand: hsl(0, 0%, 96.1%);
+    --seaShell: hsl(0, 0%, 94.1%);
+    --mercury: hsl(0, 0%, 89.8%);
+    --iron: hsl(0, 0%, 81.6%);
+    --black: hsl(0, 0%, 0%);
+    --red: hsl(0, 100%, 50%);
+    
+    --Archivo:  "Archivo", Arial, Helvetica, sans-serif;
+}
+
 *,
 *::before,
 *::after {
@@ -6,17 +21,99 @@
     box-sizing: border-box;
 }
 
+ul {
+    list-style: none;    
+}
+
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
+    font-family: var(--Archivo);
+    font-size: 1rem;
+}
+
+header {
+    background-color: var(--white);
+    border-bottom: .0625rem solid var(--mercury);
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.nav-links-ul,
+.nav-links-ul > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-home-link a,
+.nav-links-ul > li > a {
+    color: var(--black);
+    text-decoration: none;
+}
+
+.nav-links-ul > li > a,
+.logout-btn {
+    padding: .5rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.nav-links-ul > li > a:hover {
+    background-color: var(--blackHaze);
+}
+
+.nav-links-ul > li > a:active,
+.logout-btn:active {
+    scale: 0.95;
+}
+
+.nav-links-ul > li > a[aria-current="page"] {
+    background-color: var(--seaShell);
+    font-weight: bold;
+}
+
+.nav-links-ul > li > a[href="/login"] {
+    background-color: var(--black);
+    color: var(--white);
+    font-weight: bold;
+}
+
+.logout-btn {
+    background: none;
+    outline: none;
+    border: none;
+    color: var(--red);
+    font-family: var(--Archivo);
+    font-size: 1rem;
 }
 
 main {
     flex: 1;
 }
 
-/* @media only screen and (min-width: 768px) {
+@media only screen and (min-width: 768px) {
+    nav,
+    .main-contents-container,
+    .footer-contents-container {
+        margin: 0 auto;
+        max-width: 2000px;
+    }
 
-} */
+    nav {
+        flex-direction: row;
+    }
+}
