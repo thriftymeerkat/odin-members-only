@@ -46,5 +46,6 @@ lastName.addEventListener("input", messageCheck);
 username.addEventListener("input", messageCheck);
 username.addEventListener("input", removeWhiteSpace);
 email.addEventListener("input", emailCheck)
+password.addEventListener("input", passwordCheck);
 password.addEventListener("input", confirmCheck);
 confirmPassword.addEventListener("input", confirmCheck);
