@@ -107,7 +107,7 @@ const joinPost = [
 ]
 
 function adminGet(req, res, next) {
-    if (!req.user || req.user.admin) {
+    if (!req.user || req.user.admin || !req.user.membership_status) {
         return next(new CustomNotFoundError("Page not found!"));
     }
     res.render("admin", {
