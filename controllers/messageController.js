@@ -5,6 +5,14 @@ const { body, validationResult, matchedData} = require("express-validator");
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
+// Helper Functions
+function parseErrors(array) {
+    return array.array().reduce((acc, error) => {
+        acc[error.path] = error;
+        return acc;
+    }, {});
+}
+
 // Validations
 const validateMessage = [
     body("message").trim()
@@ -34,17 +42,13 @@ const newMessagePost = [
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
-            const parsedErrors = errors.array().reduce((acc, error) => {
-                acc[error.path] = error;
-                return acc;
-            }, {});
-
             return res.status(400).render("new", {
                 title: "New Message",
-                errors: parsedErrors,
+                errors: parseErrors(errors),
+                message: req.body.message,
             });
         }
-
+        
         const { message } = matchedData(req);
         await db.insertMessage(req.user.id, message);
 

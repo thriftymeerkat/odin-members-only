@@ -53,16 +53,18 @@ const signUpPost = [
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
+            const { firstName, lastName, username, email } = req.body;
             return res.status(400).render("signUp", {
                 title: "Sign Up",
                 errors: parseErrors(errors),
+                firstName,
+                lastName,
+                username,
+                email,
             });
         }
-
         const { firstName, lastName, username, email, password } = matchedData(req);
         const hashedPassword = await bcrypt.hash(password, 10);
-
-        console.log(hashedPassword);
 
         await db.insertUser(firstName, lastName, username, email, hashedPassword);
 

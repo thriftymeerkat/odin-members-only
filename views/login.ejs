@@ -14,10 +14,10 @@
                 </div>
                 <% if (errors.length > 0) { %>
                     <% errors.forEach(error => { %>
-                        <p class="error-msg"><%= error.msg %></p>
+                        <p class="error-msg" id="login-error"><%= error.msg %></p>
                     <% }); %>
                 <% } %>
-                <%- include('partials/loginForm.ejs' ) %>
+                <%- include('partials/loginForm.ejs', { errors }) %>
                 <p class="signup-text">Don't have an account? <a href="/signup">Sign up</a></p>
             </div>
         </div>

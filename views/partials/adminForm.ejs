@@ -1,12 +1,9 @@
 <form method="POST" action="/admin">
     <div class="form-row">
         <label for="passcode">Passcode</label>
-        <input type="password" id="passcode" name="passcode" placeholder="Passcode" required autofocus>
+        <input type="password" id="passcode" name="passcode" placeholder="Passcode" <% if (errors.passcode) { %>aria-invalid="true"<% } %> aria-describedby="admin-description<%= errors.passcode ? " passcode-error" : "" %>" required autofocus>
         <% if (errors.passcode) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.passcode.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.passcode.msg, id: "passcode-error" }) %>
         <%}%>
     </div>
     <div class="form-row">

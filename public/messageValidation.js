@@ -1,9 +1,11 @@
-const message = document.getElementById("message");
+const msgElement = document.getElementById("message");
 
 function messageCheck(e) {
     const MAX = 280;
-    const m = e.target.value;
-    e.target.classList.toggle("invalid-form", m.length > MAX);
+    const msgText = e.target.value;
+    const isInvalid = msgText.length > MAX;
+    e.target.classList.toggle("invalid-form", isInvalid);
+    e.target.setAttribute('aria-invalid', String(isInvalid));
 }
 
-message.addEventListener("input", messageCheck)
+msgElement.addEventListener("input", messageCheck)

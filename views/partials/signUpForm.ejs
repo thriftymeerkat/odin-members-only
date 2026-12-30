@@ -1,67 +1,49 @@
-<p class="required-text">Fields marked<span class="required" aria-hidden="true">&nbsp;*&nbsp;</span>are required.</p>
+<p class="required-text">Fields marked<span class="required">&nbsp;*&nbsp;</span>are required.</p>
 <form class="sign-up-form" method="POST" action="/signup">
     <div class="form-row">
         <label for="firstName">First Name</label>
         <p id="firstName-hint" class="hidden">Maximum 64 characters.</p>
-        <input class="<%= errors.firstName ? 'invalid-form' : '' %>" type="text" id="firstName" name="firstName" aria-describedby="firstName-hint" placeholder="First name" maxlength="64" autofocus>
+        <input class="<%= errors.firstName ? "invalid-form" : "" %>" type="text" id="firstName" name="firstName" aria-describedby="firstName-hint<%= errors.firstName ? " first-name-error" : "" %>" <% if (errors.firstName) { %>aria-invalid="true"<% } %> placeholder="First name" maxlength="64" autofocus autocomplete="given-name" value="<%= errors ? locals.firstName : "" %>">
         <% if (errors.firstName) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.firstName.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.firstName.msg, id: "first-name-error" }) %>
         <%}%>
     </div>
     <div class="form-row">
         <label for="lastName">Last Name</label>
         <p id="lastName-hint" class="hidden">Maximum 64 characters.</p>
-        <input  class="<%= errors.lastName ? 'invalid-form' : '' %>"type="text" id="lastName" name="lastName" aria-describedby="lastName-hint" placeholder="Last name" maxlength="64">
+        <input  class="<%= errors.lastName ? "invalid-form" : "" %> "type="text" id="lastName" name="lastName" aria-describedby="lastName-hint<%= errors.lastName ? " last-name-error" : "" %>" <% if (errors.lastName) { %>aria-invalid="true"<% } %> placeholder="Last name" maxlength="64" autocomplete="family-name" value="<%= errors ? locals.lastName : "" %>">
         <% if (errors.lastName) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.lastName.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.lastName.msg, id: "last-name-error" }) %>
         <%}%>
     </div>
     <div class="form-row">
         <label for="username">Username&nbsp;<span class="required" aria-hidden="true">*</span></label>
         <p id="username-hint" class="hidden">Maximum 64 characters.</p>
-        <input  class="<%= errors.username ? 'invalid-form' : '' %>" type="text" id="username" name="username" aria-describedby="username-hint" placeholder="Username" maxlength="64" required>
+        <input  class="<%= errors.username ? "invalid-form" : "" %>" type="text" id="username" name="username" aria-describedby="username-hint<%= errors.username ? " username-error" : "" %>" <% if (errors.username) { %>aria-invalid="true"<% } %> placeholder="Username" maxlength="64" required autocomplete="username" value="<%= errors ? locals.username : "" %>">
         <% if (errors.username) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.username.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.username.msg, id: "username-error" }) %>
         <%}%>
     </div>
     <div class="form-row">
         <label for="email">Email&nbsp;<span class="required" aria-hidden="true">*</span></label>
-        <input class="<%= errors.email ? 'invalid-form' : '' %>" type="email" id="email" name="email" placeholder="Email" required>
+        <input class="<%= errors.email ? "invalid-form" : "" %>" type="email" id="email" name="email" <% if (errors.email) { %>aria-invalid="true" aria-describedby="email-error"<% } %> placeholder="Email" required autocomplete="email" value="<%= errors ? locals.email : "" %>">
         <% if (errors.email) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.email.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.email.msg, id: "email-error" }) %>
         <%}%>
     </div>
     <div class="form-row">
         <label for="password">Password&nbsp;<span class="required" aria-hidden="true">*</span></label>
         <p id="password-hint">Password must be at least 12 characters long and contain at least 1 lowercase letter, 1 uppercase letter, 1 number, and 1 symbol.</p>
-        <input class="<%= errors.password ? 'invalid-form' : '' %>" type="password" id="password" name="password" aria-describedby="password-hint" placeholder="Password" minlength="12" required>
+        <input class="<%= errors.password ? "invalid-form" : "" %>" type="password" id="password" name="password" aria-describedby="password-hint<%= errors.password ? " password-error" : "" %>" <% if (errors.password) { %>aria-invalid="true"<% } %>  placeholder="Password" minlength="12" required autocomplete="new-password">
         <% if (errors.password) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.password.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.password.msg, id: "password-error" }) %>
         <%}%>
     </div>
     <div class="form-row">
         <label for="confirmPassword">Confirm password&nbsp;<span class="required" aria-hidden="true">*</span></label>
-        <input class="<%= errors.confirmPassword ? 'invalid-form' : '' %> "type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" minlength="12" required>
+        <input class="<%= errors.confirmPassword ? "invalid-form" : "" %>" type="password" id="confirmPassword" name="confirmPassword" <% if (errors.confirmPassword) { %>aria-invalid="true" aria-describedby="confirm-password-error"<% } %> placeholder="Confirm password" minlength="12" required autocomplete="new-password">
         <% if (errors.confirmPassword) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.confirmPassword.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.confirmPassword.msg, id: "confirm-password-error" }) %>
         <%}%>
     </div>
     <div class="form-row">

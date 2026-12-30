@@ -1,13 +1,13 @@
-<dialog data-delete-message-dialog="<%= id %>">
+<dialog data-delete-message-dialog="<%= id %>" aria-labelledby="delete-title-<%= id %>" aria-describedby="delete-warning-<%= id %>">
     <div class="dialog-contents-container">
         <div class="delete-message-header-container">
-            <p class="delete-message-header-text">Delete Message</p>
-            <button type="button" class="cancel-delete-msg-btn" data-cancel-delete="<%= id %>">X</button>
+            <h2 class="delete-message-header-text" id="delete-title-<%= id %>">Delete Message</h2>
+            <button type="button" class="cancel-delete-msg-btn" data-cancel-delete="<%= id %>" aria-label="Close">X</button>
         </div>
-        <p class="delete-message-warning-text">Are you sure?</p>
+        <p class="delete-message-warning-text" id="delete-warning-<%= id %>">Are you sure?</p>
         <form method="POST" action="/message/delete" class="delete-message-form">
             <input type="hidden" name="id" value="<%= id %>" required>
-            <button type="button" class="cancel-delete-msg-btn" data-cancel-delete="<%= id %>">Cancel</button>
+            <button type="button" class="cancel-delete-msg-btn" data-cancel-delete="<%= id %>" autofocus>Cancel</button>
             <button type="submit" class="confirm-delete-msg-btn ">Delete</button>
         </form>
     </div>

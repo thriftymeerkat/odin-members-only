@@ -10,6 +10,7 @@
     --iron: hsl(0, 0%, 81.6%);
     --black: hsl(0, 0%, 0%);
     --red: hsl(0, 100%, 50%);
+    --blue: #0060DF;
 
     --onePxRem: 0.0625rem;
 
@@ -44,7 +45,6 @@
     margin: -1px;
     padding: 0;
     overflow: hidden;
-    clip: rect(0 0 0 0);
     white-space: nowrap;
     border: 0;
 }
@@ -61,6 +61,10 @@ ul {
 
 h1 {
     font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.25rem;
 }
 
 body {
@@ -141,6 +145,7 @@ body {
     padding: calc(var(--hamburgerHeight) + var(--hamburgerMargin) + 3rem) 1rem 1rem;
     overflow-y: auto;
     height: 100dvh;
+    max-width: 300px;
     width: 75vw;
     background-color: var(--white);
     border: var(--onePxRem) solid var(--mercury);
@@ -162,7 +167,7 @@ body {
 .hamburger-menu:has(input:focus-visible)::before,
 .hamburger-menu:has(input:focus-visible)::after,
 .hamburger-menu:has(input:focus-visible) {
-    border: 1px solid blue;
+    border: 2px solid var(--blue);
 }
 
 body:has(.hamburger-menu input:checked) {
@@ -347,7 +352,7 @@ main {
     box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
 }
 
-.messages-ul > li {
+.messages-ul > li > article {
     display: flex;
     flex-direction: column;
     padding: 1rem;
@@ -370,6 +375,7 @@ main {
 }
 
 .username-container {
+    font-size: 1rem;
     font-weight: bold;
 }
 
@@ -430,6 +436,10 @@ dialog:modal {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.delete-message-header-container > button {
+    font-size: 1.25rem;
 }
 
 .delete-message-header-text {

@@ -1,16 +1,13 @@
 <form class="new-message-form" method="POST" action="/message/new">
     <div class="form-row">
-        <label for="message">Message</span></label>
+        <label for="message">Message</label>
         <p id="message-hint" class="hidden">Maximum 280 characters.</p>
-        <textarea id="message" name="message" rows="8" aria-describedby="message-hint" placeholder="What's on your mind..." maxlength="280" required autofocus></textarea>
+        <textarea id="message" name="message" rows="8" aria-describedby="message-hint<%= errors.message ? " message-error" : "" %>" <% if (errors.message) { %>aria-invalid="true"<% } %> maxlength="280" required placeholder="What's on your mind..." autofocus><%= locals.message %></textarea>
         <% if (errors.message) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.message.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.message.msg, id: "message-error" }) %>
         <%}%>
     </div>
     <div class="form-row">
-        <button type="submit">Save</button>
+        <button type="submit">Post</button>
     </div>
 </form>

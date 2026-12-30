@@ -1,25 +1,22 @@
 <form class="log-in-form" method="POST" action="/login">
     <div class="form-row">
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="Username" required autofocus>
+        <input type="text" id="username" name="username" <% if (errors.length > 0) { %>aria-invalid="true" aria-describedby="login-error"<% } else if (errors.username) { %>aria-invalid="true" aria-describedby="username-error"<% } %> placeholder="Username" autofocus autocomplete="username" required>
         <% if (errors.username) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.username.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.username.msg, id: "username-error" }) %>
         <%}%>
     </div>
     <div class="form-row">
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Password" required>
+        <input type="password" id="password" name="password" <% if (errors.length > 0) { %>aria-invalid="true" aria-describedby="login-error"<% } else if (errors.password) { %>aria-invalid="true" aria-describedby="password-error"<% } %> placeholder="Password" required>
         <% if (errors.password) {%>
-            <p class="error-msg">
-                <%- include('svg/exclamation.ejs') %>
-                <%= errors.password.msg %>
-            </p>
+            <%- include("errorMsg", { message: errors.password.msg, id: "password-error" }) %>
         <%}%>
     </div>
     <div class="form-row">
         <button type="submit">Log In</button>
     </div>
 </form>
+
+
+

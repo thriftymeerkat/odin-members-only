@@ -8,7 +8,9 @@ const confirmPassword = document.getElementById("confirmPassword");
 function messageCheck(e) {
     const MAX = 64;
     const name = e.target.value;
+    const isInvalid = name.length > MAX;
     e.target.classList.toggle("invalid-form", name.length > MAX);
+    e.target.setAttribute('aria-invalid', String(isInvalid));
 }
 
 function removeWhiteSpace(e) {
@@ -20,6 +22,7 @@ function emailCheck(e) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const isValid = emailRegex.test(email);
     e.target.classList.toggle("invalid-form", !isValid);
+    e.target.setAttribute('aria-invalid', String(!isValid));
 }
 
 function passwordCheck(e) {
@@ -27,6 +30,7 @@ function passwordCheck(e) {
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,}$/;
     const isValid = passwordRegex.test(password);
     e.target.classList.toggle("invalid-form", !isValid);
+    e.target.setAttribute('aria-invalid', String(!isValid));
 }
 
 function confirmCheck(e) {

@@ -1,34 +1,36 @@
-<ul class="messages-ul">
+<ul class="messages-ul" role="list">
     <% messages.forEach((message) => { %>
         <li>
             <% if (currentUser && currentUser.admin) {%>
                 <%- include('deleteMessageDialog.ejs', { id: message.id }) %>
             <% } %>
-            <% if (currentUser && (currentUser.membership_status || currentUser.admin) ) {%>
-            <div class="username-date-name-container">
-                <div class="username-date-container">
-                    <p class="username-container"><%= message.username %></p>
-                    <p class="message-date-container"><%= message.created_at %></p>
+            <article>
+                <% if (currentUser && (currentUser.membership_status || currentUser.admin) ) {%>
+                <div class="username-date-name-container">
+                    <div class="username-date-container">
+                        <h2 class="username-container"><%= message.username %></h2>
+                        <p class="message-date-container"><time datetime="<%= message.created_at.toISOString() %>"><%= message.formatted_date %></time></p>
+                    </div>
+                    <% if (message.first_name || message.last_name) {%>
+                    <div class="name-container">
+                        <p><%= [message.first_name, message.last_name].filter(Boolean).join(" ") %></p>
+                    </div>
+                    <% } %>
                 </div>
-                <% if (message.first_name || message.last_name) {%>
-                <div class="name-container">
-                    <p><%= [message.first_name, message.last_name].filter(Boolean).join(" ") %></p>
+                <% } else { %>
+                <div class="anonymous-username-container">
+                    <h2 class="username-container">Anonymous</h2>
                 </div>
                 <% } %>
-            </div>
-            <% } else { %>
-            <div class="username-container">
-                <p>Anonymous</p>
-            </div>
-            <% } %>
-            <div class="message-container">
-                <p><%= message.message %></p>
-            </div>
-            <% if (currentUser && currentUser.admin) { %>
-            <div class="delete-message-container">
-                <button type="button" class="delete-msg-btn" data-delete-message="<%= message.id %>" aria-haspopup="dialog">Delete</button>
-            </div>
-            <% } %>
+                <div class="message-container">
+                    <p id="message-text-<%= message.id %>"><%= message.message %></p>
+                </div>
+                <% if (currentUser && currentUser.admin) { %>
+                <div class="delete-message-container">
+                    <button type="button" class="delete-msg-btn" data-delete-message="<%= message.id %>" aria-haspopup="dialog" aria-label="Delete message from <%= message.username %>" aria-describedby="message-text-<%= message.id %>">Delete</button>
+                </div>
+                <% } %>
+            </article>
         </li>
     <% }); %>
 </ul>

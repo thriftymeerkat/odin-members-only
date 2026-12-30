@@ -19,7 +19,7 @@ function convertDate(timestamp) {
 async function getAllMessages(req, res) {
     const messages = await db.getAllMessages();
     messages.forEach(message => {
-        message.created_at = convertDate(message.created_at);
+        message.formatted_date = convertDate(message.created_at);
     })
     res.render("index", {
         title: "Messages",
