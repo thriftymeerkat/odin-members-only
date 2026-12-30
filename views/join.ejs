@@ -8,9 +8,11 @@
     <%- include('partials/navbar.ejs') %>
     <main>
         <div class="main-contents-container">
-            <div class="join-form-container">
-                <h1><%= title %></h1>
-                <p>Enter the passcode to join the club and see who posted what and when.</p>
+            <div class="form-container">
+                <div class="form-title-container">
+                    <h1><%= title %></h1>
+                    <p>Enter the passcode to join the club and see who posted what and when.</p>
+                </div>
                 <%- include('partials/joinForm.ejs') %>
             </div>
             <div class="cookie-container">

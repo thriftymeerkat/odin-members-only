@@ -8,8 +8,10 @@
     <%- include('partials/navbar.ejs') %>
     <main>
         <div class="main-contents-container">
-            <div class="log-in-form-container">
-                <h1><%= title %></h1>
+            <div class="form-container">
+                <div class="form-title-container">
+                    <h1><%= title %></h1>
+                </div>
                 <% if (errors.length > 0) { %>
                     <% errors.forEach(error => { %>
                         <p class="error-msg"><%= error.msg %></p>

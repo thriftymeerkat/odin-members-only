@@ -6,9 +6,17 @@ const { body, validationResult, matchedData} = require("express-validator");
 const db = require("../db/queries");
 const bcrypt = require("bcryptjs");
 
-const NAME_CHAR_LIMIT = "cannot be more than 64 characters."
+// Helper Functions
+function parseErrors(array) {
+    return array.array().reduce((acc, error) => {
+        acc[error.path] = error;
+        return acc;
+    }, {});
+}
 
 // Validations
+const NAME_CHAR_LIMIT = "cannot be more than 64 characters."
+
 const validateSignUp = [
     body("firstName").trim()
         .optional({ values: "falsy" }).isLength({ max: 64 }).withMessage(`First name ${NAME_CHAR_LIMIT}`),
@@ -45,14 +53,9 @@ const signUpPost = [
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
-            const parsedErrors = errors.array().reduce((acc, error) => {
-                acc[error.path] = error;
-                return acc;
-            }, {});
-
             return res.status(400).render("signUp", {
                 title: "Sign Up",
-                errors: parsedErrors,
+                errors: parseErrors(errors),
             });
         }
 

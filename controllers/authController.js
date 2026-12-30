@@ -8,6 +8,14 @@ const passport = require('../config/passport');
 const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
+// Helper Functioons
+function parseErrors(array) {
+    return array.array().reduce((acc, error) => {
+        acc[error.path] = error;
+        return acc;
+    }, {});
+}
+
 // Validations
 const validatelogin = [ 
     body("username").trim()
@@ -42,14 +50,9 @@ function loginGet(req, res) {
 function handleValidation(req, res, next) {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-        const parsedErrors = errors.array().reduce((acc, error) => {
-            acc[error.path] = error;
-            return acc;
-        }, {});
-
         return res.status(400).render("login", {
             title: "Log In",
-            errors: parsedErrors,
+            errors: parseErrors(errors),
         });
     }
     next();
@@ -91,15 +94,9 @@ const joinPost = [
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
-            const parsedErrors = errors.array().reduce((acc, error) => {
-                acc[error.path] = error;
-                return acc;
-            }, {});
-
-
             return res.status(400).render("join", {
                 title: "Join",
-                errors: parsedErrors,
+                errors: parseErrors(errors),
             });
         }
 
@@ -127,7 +124,7 @@ const adminPost = [
         if (!errors.isEmpty()) {
             return res.status(400).render("admin", {
                 title: "Become Admin",
-                errors: errors.array(),
+                errors: parseErrors(errors),
             });
         }
 

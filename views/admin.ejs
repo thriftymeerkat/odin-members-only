@@ -8,9 +8,13 @@
     <%- include('partials/navbar.ejs') %>
     <main>
         <div class="main-contents-container">
-            <h1><%= title %></h1>
-            <%- include('partials/adminForm.ejs') %>
-            <%- include('partials/formError.ejs', { errors: errors }) %>
+            <div class="form-container">
+                <div class="form-title-container">
+                    <h1><%= title %></h1>
+                    <p>Enter the passcode to gain admin privileges.</p>
+                </div>
+                <%- include('partials/adminForm.ejs') %>
+            </div>
         </div>
     </main>
     <%- include('partials/footer.ejs') %>

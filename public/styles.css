@@ -271,10 +271,7 @@ dialog:modal {
     width: 100%;
 }
 
-.sign-up-form-container,
-.log-in-form-container,
-.new-message-form-container,
-.join-form-container {
+.form-container {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -282,10 +279,10 @@ dialog:modal {
     border-radius: 1rem;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
     padding: 1rem;
-    gap: 1rem;
+    gap: 2rem;
 }
 
-.sign-up-title-container {
+.form-title-container {
     display: flex;
     flex-direction: column;
     gap: .25rem;
@@ -294,26 +291,19 @@ dialog:modal {
 .required-text {
     font-size: .875rem;
     font-style: italic;
-    padding: 1rem 0;
 }
 
 .required {
     color: var(--red);
 }
 
-.sign-up-form,
-.log-in-form,
-.new-message-form,
-.join-form,
+form,
 .form-row {
     display: flex;
     flex-direction: column;
 }
 
-.sign-up-form,
-.log-in-form,
-.join-form,
-.new-message-form {
+form {
     gap: 2rem;
 }
 
@@ -407,19 +397,19 @@ form button[type="submit"]:not(.logout-btn):not(.delete-msg-btn) {
     animation: float 3s ease-in-out infinite;
 }
 
-        @keyframes float {
-            0% {
-                transform: translateY(0);
-            }
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
 
-            50% {
-                transform: translateY(-20px);
-            }
+    50% {
+        transform: translateY(-20px);
+    }
 
-            100% {
-                transform: translateY(0);
-            }
-        }
+    100% {
+        transform: translateY(0);
+    }
+}
 
 .cookie-container > p {
     font-style: italic;
