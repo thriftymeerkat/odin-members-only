@@ -470,13 +470,25 @@ footer svg {
     padding-right: 0.25rem;
 }
 
-
+/* Desktop */
 @media only screen and (min-width: 768px) {
     nav,
     .main-contents-container,
     .footer-contents-container {
         margin: 0 auto;
+    }
+
+    nav,
+    .footer-contents-container {
         max-width: 2000px;
+    }
+
+    .main-contents-container {
+        max-width: 1250px;
+    }
+
+    .form-container {
+        max-width: 750px;
     }
 
     nav {
