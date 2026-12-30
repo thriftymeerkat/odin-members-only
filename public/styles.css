@@ -92,7 +92,7 @@ nav {
 .nav-links-ul > li > a,
 .logout-btn,
 .delete-message-form > button,
-form button[type="submit"] {
+form button[type="submit"]:not(.logout-btn):not(.delete-msg-btn) {
     padding: .5rem 2rem;
     border-radius: 0.5rem;
     cursor: pointer;
@@ -113,7 +113,7 @@ form button[type="submit"] {
 .delete-msg-btn:active,
 .delete-message-form > button:active,
 .delete-message-header-container > button:active,
-form button[type="submit"]:active {
+form button[type="submit"]:not(.logout-btn):not(.delete-msg-btn):active {
     scale: 0.95;
 }
 
@@ -123,7 +123,7 @@ form button[type="submit"]:active {
 }
 
 .nav-links-ul > li > a[href="/login"],
-form button[type="submit"] {
+form button[type="submit"]:not(.logout-btn):not(.delete-msg-btn) {
     background-color: var(--black);
     color: var(--white);
     font-weight: bold;
@@ -272,7 +272,8 @@ dialog:modal {
 }
 
 .sign-up-form-container,
-.log-in-form-container {
+.log-in-form-container,
+.new-message-form-container {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -301,13 +302,15 @@ dialog:modal {
 
 .sign-up-form,
 .log-in-form,
+.new-message-form,
 .form-row {
     display: flex;
     flex-direction: column;
 }
 
 .sign-up-form,
-.log-in-form {
+.log-in-form,
+.new-message-form {
     gap: 2rem;
 }
 
@@ -326,7 +329,8 @@ label[for="confirmPassword"] {
 
 input[type="text"],
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+textarea {
     padding: 1rem;
     border-radius: .5rem;
     border: calc(var(--onePxRem) * 2) solid var(--mercury);
@@ -334,7 +338,11 @@ input[type="password"] {
     font-family: var(--Archivo);
 }
 
-form button[type="submit"] {
+textarea {
+    resize: vertical;
+}
+
+form button[type="submit"]:not(.logout-btn):not(.delete-msg-btn) {
     padding: 1rem;
 }
 

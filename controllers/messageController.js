@@ -34,9 +34,14 @@ const newMessagePost = [
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
+            const parsedErrors = errors.array().reduce((acc, error) => {
+                acc[error.path] = error;
+                return acc;
+            }, {});
+
             return res.status(400).render("new", {
                 title: "New Message",
-                errors: errors.array(),
+                errors: parsedErrors,
             });
         }
 
