@@ -61,6 +61,9 @@ const signUpPost = [
 
         const { firstName, lastName, username, email, password } = matchedData(req);
         const hashedPassword = await bcrypt.hash(password, 10);
+
+        console.log(hashedPassword);
+
         await db.insertUser(firstName, lastName, username, email, hashedPassword);
 
         res.redirect(`/`);

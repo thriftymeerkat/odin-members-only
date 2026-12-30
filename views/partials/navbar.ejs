@@ -1,7 +1,9 @@
 <!-- partials/navbar.ejs -->
 <header>
     <nav>
-        <div class="nav-home-link"><a href="/">Members Only</a></div>
+        <div class="nav-home-link">
+            <a href="/"><%- include('svg/diamond.ejs') %> The Elite</a>
+        </div>
         <ul class="nav-links-ul">
             <% links.home.forEach((link) => { %>
                 <%- include('navbarLi.ejs', { link }) %>

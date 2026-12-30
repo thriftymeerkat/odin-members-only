@@ -6,7 +6,7 @@
         <input class="<%= errors.firstName ? 'invalid-form' : '' %>" type="text" id="firstName" name="firstName" aria-describedby="firstName-hint" placeholder="First name" maxlength="64" autofocus>
         <% if (errors.firstName) {%>
             <p class="error-msg">
-                <%- include('exclamation.ejs') %>
+                <%- include('svg/exclamation.ejs') %>
                 <%= errors.firstName.msg %>
             </p>
         <%}%>
@@ -17,7 +17,7 @@
         <input  class="<%= errors.lastName ? 'invalid-form' : '' %>"type="text" id="lastName" name="lastName" aria-describedby="lastName-hint" placeholder="Last name" maxlength="64">
         <% if (errors.lastName) {%>
             <p class="error-msg">
-                <%- include('exclamation.ejs') %>
+                <%- include('svg/exclamation.ejs') %>
                 <%= errors.lastName.msg %>
             </p>
         <%}%>
@@ -28,7 +28,7 @@
         <input  class="<%= errors.username ? 'invalid-form' : '' %>" type="text" id="username" name="username" aria-describedby="username-hint" placeholder="Username" maxlength="64" required>
         <% if (errors.username) {%>
             <p class="error-msg">
-                <%- include('exclamation.ejs') %>
+                <%- include('svg/exclamation.ejs') %>
                 <%= errors.username.msg %>
             </p>
         <%}%>
@@ -38,7 +38,7 @@
         <input class="<%= errors.email ? 'invalid-form' : '' %>" type="email" id="email" name="email" placeholder="Email" required>
         <% if (errors.email) {%>
             <p class="error-msg">
-                <%- include('exclamation.ejs') %>
+                <%- include('svg/exclamation.ejs') %>
                 <%= errors.email.msg %>
             </p>
         <%}%>
@@ -49,7 +49,7 @@
         <input class="<%= errors.password ? 'invalid-form' : '' %>" type="password" id="password" name="password" aria-describedby="password-hint" placeholder="Password" minlength="12" required>
         <% if (errors.password) {%>
             <p class="error-msg">
-                <%- include('exclamation.ejs') %>
+                <%- include('svg/exclamation.ejs') %>
                 <%= errors.password.msg %>
             </p>
         <%}%>
@@ -59,7 +59,7 @@
         <input class="<%= errors.confirmPassword ? 'invalid-form' : '' %> "type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" minlength="12" required>
         <% if (errors.confirmPassword) {%>
             <p class="error-msg">
-                <%- include('exclamation.ejs') %>
+                <%- include('svg/exclamation.ejs') %>
                 <%= errors.confirmPassword.msg %>
             </p>
         <%}%>

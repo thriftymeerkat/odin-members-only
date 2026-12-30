@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
     --white: hsl(0, 0%, 100%);
@@ -12,6 +12,7 @@
     --red: hsl(0, 100%, 50%);
     --onePxRem: 0.0625rem;
     --Archivo:  "Archivo", Arial, Helvetica, sans-serif;
+    --Poppins: "Poppins", Arial, Helvetica, sans-serif;
 }
 
 *,
@@ -72,6 +73,23 @@ nav {
     padding: 1.5rem;
     gap: 1.5rem;
     text-align: center;
+}
+
+.nav-home-link {
+    font-family: var(--Poppins);
+    font-style: italic;
+    font-size: 1.25rem;
+}
+
+.nav-home-link a {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.nav-home-link svg {
+    width: 1.5rem;
+    height: auto;
 }
 
 .nav-links-ul,
