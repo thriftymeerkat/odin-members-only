@@ -31,7 +31,7 @@ Full project specs can be found [here](https://www.theodinproject.com/lessons/no
 ![Join page](https://github.com/thriftymeerkat/odin-members-only/blob/main/screengrabs/08.png?raw=true)
 
 **Become Admin Page**
-![Becom admin page](https://github.com/thriftymeerkat/odin-members-only/blob/main/screengrabs/08.png?raw=true)
+![Becom admin page](https://github.com/thriftymeerkat/odin-members-only/blob/main/screengrabs/09.png?raw=true)
 
 **404 Page**
 ![404](https://github.com/thriftymeerkat/odin-members-only/blob/main/screengrabs/10.png?raw=true)
