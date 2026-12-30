@@ -273,7 +273,8 @@ dialog:modal {
 
 .sign-up-form-container,
 .log-in-form-container,
-.new-message-form-container {
+.new-message-form-container,
+.join-form-container {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -303,6 +304,7 @@ dialog:modal {
 .sign-up-form,
 .log-in-form,
 .new-message-form,
+.join-form,
 .form-row {
     display: flex;
     flex-direction: column;
@@ -310,6 +312,7 @@ dialog:modal {
 
 .sign-up-form,
 .log-in-form,
+.join-form,
 .new-message-form {
     gap: 2rem;
 }
@@ -386,6 +389,39 @@ form button[type="submit"]:not(.logout-btn):not(.delete-msg-btn) {
 
 #password-hint {
     font-size: .875rem;
+    font-style: italic;
+}
+
+.cookie-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: auto;
+}
+
+.cookie-container svg {
+    width: 4rem;
+    height: auto; 
+
+    animation: float 3s ease-in-out infinite;
+}
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+.cookie-container > p {
     font-style: italic;
 }
 

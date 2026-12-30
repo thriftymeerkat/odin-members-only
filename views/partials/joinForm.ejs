@@ -1,7 +1,13 @@
-<form method="POST" action="/join">
+<form class="join-form" method="POST" action="/join">
     <div class="form-row">
         <label for="passcode">Passcode</label>
-        <input type="password" id="passcode" name="passcode" placeholder="Enter the passcode..." required autofocus>
+        <input type="password" id="passcode" name="passcode" placeholder="Passcode" required autofocus>
+        <% if (errors.passcode) {%>
+            <p class="error-msg">
+                <%- include('exclamation.ejs') %>
+                <%= errors.passcode.msg %>
+            </p>
+        <%}%>
     </div>
     <div class="form-row">
         <button type="submit">Join</button>
