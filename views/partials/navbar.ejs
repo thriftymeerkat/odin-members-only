@@ -4,33 +4,41 @@
         <div class="nav-home-link">
             <a href="/"><%- include('svg/diamond.ejs') %> The Elite</a>
         </div>
-        <ul class="nav-links-ul">
-            <% links.home.forEach((link) => { %>
-                <%- include('navbarLi.ejs', { link }) %>
-            <% }); %>
-            <% if (!currentUser) {%>
-                <% links.guest.forEach((link) => { %>
-                    <%- include('navbarLi.ejs', { link }) %>
-                <% }); %>
-            <% } else if (!currentUser.membership_status) { %>
-                <% links.nonMemberUser.forEach((link) => { %>
-                    <%- include('navbarLi.ejs', { link }) %>
-                <% }); %> 
-            <% } else if (!currentUser.admin) { %>
-                <% links.nonAdminUser.forEach((link) => { %>
-                    <%- include('navbarLi.ejs', { link }) %>
-                <% }); %>               
-            <% } %>
-            <% if (currentUser) {%>
-                <% links.user.forEach((link) => { %>
-                    <%- include('navbarLi.ejs', { link }) %>
-                <% }); %>   
-                <li>
-                    <form method="POST" action="/logout">
-                        <button type="submit" class="logout-btn">Log Out</button>
-                    </form>
-                </li>
-            <% } %>
-        </ul>
+        <div class="nav-container">
+            <label class="hamburger-menu">
+                <input type="checkbox">
+            </label>
+            <aside class="sidebar">
+                <%- include('svg/diamond.ejs') %>
+                <ul class="nav-links-ul">
+                    <% links.home.forEach((link) => { %>
+                        <%- include('navbarLi.ejs', { link }) %>
+                    <% }); %>
+                    <% if (!currentUser) {%>
+                        <% links.guest.forEach((link) => { %>
+                            <%- include('navbarLi.ejs', { link }) %>
+                        <% }); %>
+                    <% } else if (!currentUser.membership_status) { %>
+                        <% links.nonMemberUser.forEach((link) => { %>
+                            <%- include('navbarLi.ejs', { link }) %>
+                        <% }); %> 
+                    <% } else if (!currentUser.admin) { %>
+                        <% links.nonAdminUser.forEach((link) => { %>
+                            <%- include('navbarLi.ejs', { link }) %>
+                        <% }); %>               
+                    <% } %>
+                    <% if (currentUser) {%>
+                        <% links.user.forEach((link) => { %>
+                            <%- include('navbarLi.ejs', { link }) %>
+                        <% }); %>   
+                        <li>
+                            <form method="POST" action="/logout">
+                                <button type="submit" class="logout-btn">Log Out</button>
+                            </form>
+                        </li>
+                    <% } %>
+                </ul>
+            </aside>
+        </div>
     </nav>
 </header>

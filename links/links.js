@@ -12,7 +12,7 @@ const links = {
         { href: "/join", text: "Join" },
     ],
     nonAdminUser: [
-        { href: "/admin", text: "Become Admin"},
+        { href: "/admin", text: "Admin"},
     ],
     user: [
         { href: "/message/new", text: "New Message" },
