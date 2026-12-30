@@ -9,7 +9,7 @@ function messageCheck(e) {
     const MAX = 64;
     const name = e.target.value;
     const isInvalid = name.length > MAX;
-    e.target.classList.toggle("invalid-form", name.length > MAX);
+    e.target.classList.toggle("invalid-form", isInvalid);
     e.target.setAttribute('aria-invalid', String(isInvalid));
 }
 
@@ -33,10 +33,12 @@ function passwordCheck(e) {
     e.target.setAttribute('aria-invalid', String(!isValid));
 }
 
-function confirmCheck(e) {
-    const p = password.value
-    const confirm = e.target.value;
-    e.target.classList.toggle("invalid-form", confirm !== p);
+function confirmCheck() {
+    if (confirmPassword.value === "") return;
+
+    const isInvalid = confirmPassword.value !== password.value;
+    confirmPassword.classList.toggle("invalid-form", isInvalid);
+    confirmPassword.setAttribute("aria-invalid", String(isInvalid));
 }
 
 message.addEventListener("input", messageCheck)
@@ -44,5 +46,6 @@ lastName.addEventListener("input", messageCheck);
 username.addEventListener("input", messageCheck);
 username.addEventListener("input", removeWhiteSpace);
 email.addEventListener("input", emailCheck)
-password.addEventListener("input", passwordCheck);
+password.addEventListener("input", confirmCheck);
+confirmPassword.addEventListener("input", confirmCheck);
 confirmPassword.addEventListener("input", confirmCheck);
