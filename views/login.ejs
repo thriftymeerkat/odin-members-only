@@ -3,15 +3,21 @@
 <html lang="en">
 <head>
     <%- include('partials/head.ejs') %>
-    <script src="/usernameValidation.js" defer></script>
 </head>
 <body>
     <%- include('partials/navbar.ejs') %>
     <main>
         <div class="main-contents-container">
-            <h1><%= title %></h1>
-            <%- include('partials/loginForm.ejs' ) %>
-            <%- include('partials/formError.ejs', { errors: errors }) %>
+            <div class="log-in-form-container">
+                <h1><%= title %></h1>
+                <% if (errors.length > 0) { %>
+                    <% errors.forEach(error => { %>
+                        <p class="error-msg"><%= error.msg %></p>
+                    <% }); %>
+                <% } %>
+                <%- include('partials/loginForm.ejs' ) %>
+                <p class="signup-text">Don't have an account? <a href="/signup">Sign up</a></p>
+            </div>
         </div>
     </main>
     <%- include('partials/footer.ejs') %>

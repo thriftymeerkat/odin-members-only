@@ -43,7 +43,7 @@ app.use((req, res, next) => {
 
 // Connecting routers to paths
 app.use("/", indexRouter);
-app.use("/sign-up", signUpRouter);
+app.use("/signup", signUpRouter);
 app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
 app.use("/join", joinRouter);

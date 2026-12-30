@@ -34,7 +34,7 @@ function loginGet(req, res) {
     delete req.session.messages;
 
     res.render("login", {
-        title: "Login",
+        title: "Log In",
         errors: messages.map((msg) => ({ msg })),
     }); 
 }
@@ -42,9 +42,14 @@ function loginGet(req, res) {
 function handleValidation(req, res, next) {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
+        const parsedErrors = errors.array().reduce((acc, error) => {
+            acc[error.path] = error;
+            return acc;
+        }, {});
+
         return res.status(400).render("login", {
-            title: "Login",
-            errors: errors.array(),
+            title: "Log In",
+            errors: parsedErrors,
         });
     }
     next();

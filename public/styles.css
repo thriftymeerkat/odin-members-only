@@ -271,7 +271,8 @@ dialog:modal {
     width: 100%;
 }
 
-.sign-up-form-container {
+.sign-up-form-container,
+.log-in-form-container {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -299,12 +300,14 @@ dialog:modal {
 }
 
 .sign-up-form,
+.log-in-form,
 .form-row {
     display: flex;
     flex-direction: column;
 }
 
-.sign-up-form {
+.sign-up-form,
+.log-in-form {
     gap: 2rem;
 }
 
@@ -335,17 +338,20 @@ form button[type="submit"] {
     padding: 1rem;
 }
 
-.login-text {
+.login-text,
+.signup-text {
     text-align: center;
 }
 
-.login-text a {
+.login-text a,
+.signup-text a {
     text-decoration: none;
     font-weight: bold;
     color: var(--black);
 }
 
-.login-text a:hover {
+.login-text a:hover,
+.signup-text a:hover {
     text-decoration: underline;
 }
 

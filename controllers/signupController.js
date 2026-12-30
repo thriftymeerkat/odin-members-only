@@ -45,7 +45,6 @@ const signUpPost = [
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
-
             const parsedErrors = errors.array().reduce((acc, error) => {
                 acc[error.path] = error;
                 return acc;
