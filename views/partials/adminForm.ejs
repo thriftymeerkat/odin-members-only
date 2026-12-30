@@ -1,7 +1,7 @@
 <form method="POST" action="/admin">
     <div class="form-row">
         <label for="passcode">Passcode</label>
-        <input class="<%= errors.passcode ? 'invalid-form' : '' %>" type="password" id="passcode" name="passcode" placeholder="Passcode" required autofocus>
+        <input type="password" id="passcode" name="passcode" placeholder="Passcode" required autofocus>
         <% if (errors.passcode) {%>
             <p class="error-msg">
                 <%- include('exclamation.ejs') %>

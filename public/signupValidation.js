@@ -1,13 +1,14 @@
-const firstName = document.getElementById("firstName");
+const message = document.getElementById("firstName");
 const lastName = document.getElementById("lastName");
 const username = document.getElementById("username");
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const confirmPassword = document.getElementById("confirmPassword");
 
-function nameCheck(e) {
+function messageCheck(e) {
+    const MAX = 64;
     const name = e.target.value;
-    e.target.classList.toggle("invalid-form", name.length > 64);
+    e.target.classList.toggle("invalid-form", name.length > MAX);
 }
 
 function removeWhiteSpace(e) {
@@ -34,9 +35,9 @@ function confirmCheck(e) {
     e.target.classList.toggle("invalid-form", confirm !== p);
 }
 
-firstName.addEventListener("input", nameCheck)
-lastName.addEventListener("input", nameCheck);
-username.addEventListener("input", nameCheck);
+message.addEventListener("input", messageCheck)
+lastName.addEventListener("input", messageCheck);
+username.addEventListener("input", messageCheck);
 username.addEventListener("input", removeWhiteSpace);
 email.addEventListener("input", emailCheck)
 password.addEventListener("input", passwordCheck);

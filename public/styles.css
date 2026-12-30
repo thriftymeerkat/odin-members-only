@@ -307,6 +307,10 @@ form {
     gap: 2rem;
 }
 
+.delete-message-form {
+    flex-direction: row;
+}
+
 .form-row {
     gap: .5rem;
 }
