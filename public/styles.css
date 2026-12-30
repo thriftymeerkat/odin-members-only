@@ -635,12 +635,7 @@ footer svg {
     .footer-contents-container {
         margin: 0 auto;
     }
-
-    nav,
-    .footer-contents-container {
-        max-width: 2000px;
-    }
-
+    
     .main-contents-container {
         max-width: 1250px;
     }
