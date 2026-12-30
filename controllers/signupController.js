@@ -25,6 +25,7 @@ const validateSignUp = [
         .isEmail().withMessage("Invalid email address.").bail()
         .custom(async email => isEmailTaken(email)).withMessage("Email address already taken."),
     body("password")
+        .notEmpty().withMessage("Password is required.").bail()
         .isStrongPassword({ minLength: 12 }).withMessage("Password must be at least 12 characters long and contain at least 1 lowercase letter, 1 uppercase letter, 1 number, and 1 symbol."),
     body("confirmPassword")
         .custom((confirmPassword, { req }) => confirmPassword === req.body.password).withMessage("Passwords do not match.")
@@ -44,9 +45,15 @@ const signUpPost = [
     async (req, res) => {
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
+
+            const parsedErrors = errors.array().reduce((acc, error) => {
+                acc[error.path] = error;
+                return acc;
+            }, {});
+
             return res.status(400).render("signUp", {
                 title: "Sign Up",
-                errors: errors.array(),
+                errors: parsedErrors,
             });
         }
 

@@ -1,7 +1,9 @@
 <ul class="messages-ul">
     <% messages.forEach((message) => { %>
         <li>
-            <%- include('deleteMessageDialog.ejs', { id: message.id }) %>
+            <% if (currentUser && currentUser.admin) {%>
+                <%- include('deleteMessageDialog.ejs', { id: message.id }) %>
+            <% } %>
             <% if (currentUser && (currentUser.membership_status || currentUser.admin) ) {%>
             <div class="username-date-name-container">
                 <div class="username-date-container">

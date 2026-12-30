@@ -34,8 +34,19 @@
     border: 0;
 }
 
+button {
+    border: none;
+    font-family: var(--Archivo);
+    font-size: 1rem;
+    font-weight: bold;
+}
+
 ul {
     list-style: none;    
+}
+
+h1 {
+    font-size: 1.5rem;
 }
 
 body {
@@ -80,7 +91,8 @@ nav {
 
 .nav-links-ul > li > a,
 .logout-btn,
-.delete-message-form > button {
+.delete-message-form > button,
+form button[type="submit"] {
     padding: .5rem 2rem;
     border-radius: 0.5rem;
     cursor: pointer;
@@ -100,7 +112,8 @@ nav {
 .logout-btn:active,
 .delete-msg-btn:active,
 .delete-message-form > button:active,
-.delete-message-header-container > button:active {
+.delete-message-header-container > button:active,
+form button[type="submit"]:active {
     scale: 0.95;
 }
 
@@ -109,7 +122,8 @@ nav {
     font-weight: bold;
 }
 
-.nav-links-ul > li > a[href="/login"] {
+.nav-links-ul > li > a[href="/login"],
+form button[type="submit"] {
     background-color: var(--black);
     color: var(--white);
     font-weight: bold;
@@ -144,6 +158,7 @@ main {
     padding: 1rem;
     gap: 1rem;
     margin: 0 auto;
+    width: 100%;
 }
 
 .welcome-msg {
@@ -159,6 +174,7 @@ main {
     width: 100%;
     border: var(--onePxRem) solid var(--mercury);
     border-radius: 1rem;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
 }
 
 .messages-ul > li {
@@ -194,23 +210,43 @@ main {
 
 dialog::backdrop {
     backdrop-filter: blur(4px);
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.6);
 }
 
 dialog {
+    --animationTime: 250ms;
+
     position: fixed;
-    /* Move it 50% relative to container */
     top: 50%;
     left: 50%;
-    /* Move it back 50% relative to self */
-    -webkit-transform: translateX(-50%) translateY(-50%);
-    -moz-transform: translateX(-50%) translateY(-50%);
-    -ms-transform: translateX(-50%) translateY(-50%);
-    transform: translateX(-50%) translateY(-50%);
-    border-radius: 0.5rem;
+    translate: -50% -50%;
+
+    border-radius: 1rem;
     border: var(--onePxRem) solid var(--mercury);
     font-family: var(--Archivo);
     font-size: 1rem;
+
+    transform-origin: center;
+    scale: 0;
+    opacity: 0;
+
+    transition:
+        scale var(--animationTime) ease-out,
+        opacity var(--animationTime) ease-out,
+        display var(--animationTime) allow-discrete,
+        overlay var(--animationTime) allow-discrete;
+}
+
+dialog:modal {
+    scale: 1;
+    opacity: 1;
+}
+
+@starting-style {
+    dialog:modal {
+        scale: 0;
+        opacity: 0;
+    }
 }
 
 .dialog-contents-container {
@@ -234,6 +270,112 @@ dialog {
     display: flex;
     width: 100%;
 }
+
+.sign-up-form-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: var(--onePxRem) solid var(--mercury);
+    border-radius: 1rem;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.sign-up-title-container {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.required-text {
+    font-size: .875rem;
+    font-style: italic;
+    padding: 1rem 0;
+}
+
+.required {
+    color: var(--red);
+}
+
+.sign-up-form,
+.form-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.sign-up-form {
+    gap: 2rem;
+}
+
+.form-row {
+    gap: .5rem;
+}
+
+label[for="firstName"],
+label[for="lastName"],
+label[for="username"],
+label[for="email"],
+label[for="password"],
+label[for="confirmPassword"] {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    padding: 1rem;
+    border-radius: .5rem;
+    border: calc(var(--onePxRem) * 2) solid var(--mercury);
+    font-size: 1rem;
+    font-family: var(--Archivo);
+}
+
+form button[type="submit"] {
+    padding: 1rem;
+}
+
+.login-text {
+    text-align: center;
+}
+
+.login-text a {
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--black);
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* errors */
+
+.error-msg {
+    display: flex;
+    font-size: 0.875rem;
+    color: var(--red);
+    align-items: center;
+    gap: .25rem;
+}
+
+.error-msg svg {
+    width: 1rem;
+    height: auto;
+    fill: var(--red);
+}
+
+.invalid-form {
+    border: calc(var(--onePxRem) * 2) solid var(--red) !important;
+    color: var(--red) !important;
+}
+
+#password-hint {
+    font-size: .875rem;
+    font-style: italic;
+}
+
+/* footer */
 
 footer {
     display: flex;
@@ -265,6 +407,7 @@ footer svg {
 .github-username {
     padding-right: 0.25rem;
 }
+
 
 @media only screen and (min-width: 768px) {
     nav,

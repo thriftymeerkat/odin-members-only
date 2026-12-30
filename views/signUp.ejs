@@ -3,15 +3,20 @@
 <html lang="en">
 <head>
     <%- include('partials/head.ejs') %>
-    <script src="/usernameValidation.js" defer></script>
+    <script src="/signupValidation.js" defer></script>
 </head>
 <body>
     <%- include('partials/navbar.ejs') %>
     <main>
         <div class="main-contents-container">
-            <h1><%= title %></h1>
-            <%- include('partials/signUpForm.ejs' ) %>
-            <%- include('partials/formError.ejs', { errors: errors }) %>
+            <div class="sign-up-form-container">
+                <div class="sign-up-title-container">
+                    <h1><%= title %></h1>
+                    <p>Create an account and start posting.</p>
+                </div>
+                <%- include('partials/signUpForm.ejs', { errors } ) %>
+                <p class="login-text">Already have an account? <a href="/login">Log in</a></p>
+            </div>
         </div>
     </main>
     <%- include('partials/footer.ejs') %>
