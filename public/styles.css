@@ -39,7 +39,6 @@ button {
     border: none;
     font-family: var(--Archivo);
     font-size: 1rem;
-    font-weight: bold;
 }
 
 ul {
@@ -144,7 +143,6 @@ form button[type="submit"]:not(.logout-btn):not(.delete-msg-btn):active {
 form button[type="submit"]:not(.logout-btn):not(.delete-msg-btn) {
     background-color: var(--black);
     color: var(--white);
-    font-weight: bold;
 }
 
 .logout-btn,
