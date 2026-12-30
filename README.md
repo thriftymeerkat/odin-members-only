@@ -36,4 +36,10 @@ Full project specs can be found [here](https://www.theodinproject.com/lessons/no
 **404 Page**
 ![404](https://github.com/thriftymeerkat/odin-members-only/blob/main/screengrabs/10.png?raw=true)
 
+#### SVG Sources
+
+- https://www.svgrepo.com/svg/49019/exclamation-button
+- https://www.svgrepo.com/svg/401340/cookie
+- https://www.svgrepo.com/svg/509082/diamond
+
 Live Preview: https://odin-members-only-production-87d0c586.up.railway.app/
