@@ -48,4 +48,3 @@ username.addEventListener("input", removeWhiteSpace);
 email.addEventListener("input", emailCheck)
 password.addEventListener("input", confirmCheck);
 confirmPassword.addEventListener("input", confirmCheck);
-confirmPassword.addEventListener("input", confirmCheck);
